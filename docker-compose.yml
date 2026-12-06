@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    container_name: x-rss
+    ports:
+      - "8000:80"
+    environment:
+      X_BEARER_TOKEN: ${X_BEARER_TOKEN:?X_BEARER_TOKEN is required}
+      DATABASE_PATH: /data/x-rss.sqlite
+    volumes:
+      - x-rss:/data
+
+volumes:
+  x-rss:
